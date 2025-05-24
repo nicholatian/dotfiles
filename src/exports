@@ -95,6 +95,13 @@ if command -v brew 2>&1 1>/dev/null; then
 	fi
 fi
 
+# OpenJDK sans Homebrew
+if test "$(uname -s)" != 'Darwin' \
+&& command -v java 2>&1 1>/dev/null; then
+	JAVA_HOME="$(readlink -f /usr/bin/java | sed 's:/bin/java::')";
+	export JAVA_HOME;
+fi
+
 # Android SDK
 # base directory
 if test -d "${HOME}/.android-sdk"; then
