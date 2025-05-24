@@ -84,15 +84,27 @@ if test -d "${HOME}/.gem"; then
 	| head -n 1)/bin:${PATH}";
 fi
 
-# Homebrew
-if command -v brew 2>&1 1>/dev/null; then
-	PATH="$(brew --prefix)/bin:${PATH}";
-	# Android SDK will need this
-	if test -d "$(brew --prefix)/opt/openjdk/bin"; then
-		PATH="$(brew --prefix)/opt/openjdk/bin:${PATH}";
-		JAVA_HOME="$(brew --prefix)/opt/openjdk";
-		export JAVA_HOME;
+if test "$(uname -s)" = 'Darwin'; then
+	if test "$(uname -m)" = 'arm64'; then
+		test -d '/opt/homebrew/bin' && PATH="/opt/homebrew/bin:${PATH}";
+		if test -d '/opt/homebrew/opt/openjdk/bin'; then
+			PATH="/opt/homebrew/opt/openjdk/bin:${PATH}";
+			JAVA_HOME='/opt/homebrew/opt/openjdk';
+			export JAVA_HOME;
+		fi
+	# macOS Homebrew on x86
+	elif test "$(uname -m)" = 'i386' \
+	|| test "$(uname -m)" = 'x86_64'; then
+		test -d '/usr/local/bin' && PATH="/usr/local/bin:${PATH}";
+		if test -d '/usr/local/opt/openjdk/bin'; then
+			PATH="/usr/local/opt/openjdk/bin:${PATH}";
+			JAVA_HOME='/usr/local/opt/openjdk';
+			export JAVA_HOME
+		fi
 	fi
+elif test "$(uname -s)" = 'Linux' \
+&& test -d '/home/linuxbrew/.linuxbrew'; then
+	PATH="/home/linuxbrew/.linuxbrew:${PATH}";
 fi
 
 # OpenJDK sans Homebrew
