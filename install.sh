@@ -19,7 +19,11 @@ for file in $(ls -1 src); do
 	$_cp -TR "src/${file}" "${dest}/.${file}";
 done
 
-. "${dest}/.profile"
+mkdir -p "$HOME/Library/Application Support/VSCodium/User";
+$_cp -a opt/vscode-settings.json \
+	"$HOME/Library/Application Support/VSCodium/User/settings.json";
+
+. "${dest}/.profile";
 
 unset file;
 unset bfile;
