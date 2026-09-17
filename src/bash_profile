@@ -1,13 +1,10 @@
 #!/bin/bash
 # -*- coding: utf-8 -*-
 
-# Load the shell dotfiles, and then some:
-# * ~/.path can be used to extend `$PATH`.
-# * ~/.extra can be used for other settings you don’t want to commit.
-for file in ~/.{path,bash_prompt,exports,aliases,functions,extra}; do
-	[ -r "$file" ] && [ -f "$file" ] && source "$file";
-done;
-unset file;
+source "$HOME/.exports";
+source "$HOME/.aliases";
+source "$HOME/.functions";
+source "$HOME/.bash_prompt";
 
 # Case-insensitive globbing (used in pathname expansion)
 shopt -s nocaseglob;
@@ -21,14 +18,26 @@ shopt -s cdspell;
 # Enable some Bash 4 features when possible:
 # * `autocd`, e.g. `**/qux` will enter `./foo/bar/baz/qux`
 # * Recursive globbing, e.g. `echo **/*.txt`
-for option in autocd globstar; do
-	shopt -s "$option" 2> /dev/null;
-done;
+shopt -s autocd 2>/dev/null;
+shopt -s globstar 2>/dev/null;
 
 # Enable tab completion for `g` by marking it as an alias for `git`
-if type _git &> /dev/null && [ -f /usr/local/etc/bash_completion.d/git-completion.bash ]; then
+if type _git &> /dev/null && \
+test -f /usr/local/etc/bash_completion.d/git-completion.bash; then
 	complete -o default -o nospace -F _git g;
 fi;
 
 # Add tab completion for SSH hostnames based on ~/.ssh/config, ignoring wildcards
-[ -e "$HOME/.ssh/config" ] && complete -o "default" -o "nospace" -W "$(grep "^Host" ~/.ssh/config | grep -v "[?*]" | cut -d " " -f2- | tr ' ' '\n')" scp sftp ssh;
+test -e "$HOME/.ssh/config" && \
+	complete -o "default" -o "nospace" -W \
+	"$(grep "^Host" ~/.ssh/config | grep -v "[?*]" | \
+	cut -d " " -f2- | tr ' ' '\n')" \
+	scp sftp ssh;
+
+# Load the shell dotfiles, and then some:
+# * ~/.path can be used to extend `$PATH`.
+# * ~/.extra can be used for other settings you don’t want to commit.
+for file in "$HOME"/.{path,extra}; do
+	test -r "$file" && test -f "$file" && source "$file";
+done;
+unset file;

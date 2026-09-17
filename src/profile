@@ -4,14 +4,18 @@
 # Get bash-specific stuff if using it
 if test "${BASH}" != ''; then
 	. ~/.bash_profile;
+else
+	. "$HOME/.exports";
+	. "$HOME/.aliases";
+	. "$HOME/.functions";
+	. ~/.prompt;
+
+	# Load the shell dotfiles, and then some:
+	# * ~/.path can be used to extend `$PATH`.
+	# * ~/.extra can be used for other settings you don’t want to
+	#   commit.
+	for file in "$HOME/.{path,extra}"; do
+		test -r "$file" && test -f "$file" && . "$file";
+	done;
+	unset file;
 fi
-
-. ~/.prompt;
-
-# Load the shell dotfiles, and then some:
-#   - ~/.path can be used to extend $PATH
-#   - ~/.extra can be used for other settings not to be committed
-for file in ~/.{aliases,exports,extra,functions,path,prompt}; do
-	[ -r "${file}" ] && [ -f "${file}" ] && . "${file}";
-done;
-unset file;

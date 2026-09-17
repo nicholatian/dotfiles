@@ -16,7 +16,7 @@ fi
 echo "destination: ${dest}";
 
 for file in $(ls -1 src); do
-	$_cp -TR "src/${file}" "${dest}/.${file}";
+	$_cp -a "src/${file}" "${dest}/.${file}";
 done
 
 mkdir -p "$HOME/Library/Application Support/VSCodium/User";

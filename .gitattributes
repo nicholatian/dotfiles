@@ -1,3 +1,27 @@
 # Automatically normalize line endings for all text-based files
 #* text=auto
 # Disabled because of https://github.com/mathiasbynens/dotfiles/issues/149 :(
+
+src/emacs.d/* linguist-language=elisp
+src/alias linguist-language=sh
+src/bash_profile linguist-language=sh
+src/bash_prompt linguist-language=sh
+src/bashrc linguist-language=sh
+src/curlrc linguist-language=INI
+src/editorconfig linguist-language=INI
+src/emacs linguist-language=elisp
+src/exports linguist-language=sh
+src/functions linguist-language=sh
+src/gdbinit linguist-language=text
+src/gitattributes linguist-language=INI
+src/gitconfig linguist-language=INI
+src/gtkrc-2.0 linguist-language=INI
+src/gvimrc linguist-language=sh
+src/hgignore linguist-language=INI
+src/hushlogin linguist-language=text
+src/inputrc linguist-language=sh
+src/profile linguist-language=sh
+src/prompt linguist-language=sh
+src/screenrc linguist-language=INI
+src/wgetrc linguist-language=INI
+src/xbindkeysrc linguist-language=INI
