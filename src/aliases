@@ -29,8 +29,13 @@ else # macOS `ls`
 fi
 
 # List all files colorized in long format
-alias l="ls -laF ${colorflag}";
-alias lsh="ls -laHF ${colorflag}";
+if ls --color > /dev/null 2>&1; then # GNU `ls`
+	alias l="ls -laF ${colorflag} --group-directories-first";
+	alias lsh="ls -laHF ${colorflag} --group-directories-first";
+else
+	alias l="ls -laF ${colorflag}";
+	alias lsh="ls -laHF ${colorflag}";
+fi
 
 # List only directories
 alias lsd="ls -lF ${colorflag} | grep --color=never '^d'";
