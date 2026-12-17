@@ -185,7 +185,3 @@
 [url "git://gist.github.com/"]
 
 	insteadOf = "gist:"
-[user]
-	name = Alexander Nicholi
-	email = me@nicholatian.com
-	signingkey = 1AA23F9F62DA62E1
